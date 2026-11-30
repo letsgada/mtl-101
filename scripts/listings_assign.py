@@ -10,14 +10,18 @@ The listings CSV is filled by hand during the skill's Layer 3 with these columns
 side (buy|rent), type, bedrooms, street_or_sector, address, price, url, source, date_seen.
 `address` is geocoded through geocode.py (Nominatim, cached, one request per second); a row
 whose address cannot be geocoded keeps the school named in an optional `school_hint` column
-(a code) or is listed under "unassigned". Duplicates by URL are dropped. Output: two captioned
+(a code) or is listed under "unassigned". Duplicates are dropped twice over: by URL, then by
+normalised civic address so that one property listed on both Centris and Realtor.ca (the same
+MLS feed) appears once, keeping Centris, then Realtor.ca, then DuProprio. Output: two captioned
 Quarto tables grouped by school (tbl-for-sale, tbl-for-rent) and a line per school that
 received no listing.
 """
 from __future__ import annotations
 
 import json
+import re
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Annotated, Optional
 
@@ -32,6 +36,46 @@ from geocode import CACHE, geocode  # noqa: E402
 from zone_stats import CRS  # noqa: E402
 
 app = typer.Typer(add_completion=False, help=__doc__, rich_markup_mode=None)
+
+# Centris and Realtor.ca publish the same MLS feed, so a property on one is usually on the other
+# under a different URL. When two rows resolve to the same civic address, the lowest rank wins.
+SOURCE_RANK = {"centris": 0, "realtor.ca": 1, "realtor": 1, "duproprio": 2}
+STREET_WORDS = r"\b(rue|avenue|av|boulevard|boul|blvd|chemin|ch|place|pl)\b"
+
+
+def norm_address(a: str) -> str:
+    """Reduce a civic address to a key that matches across listing sites.
+
+    Lower-cases, strips accents, folds en-dashes to hyphens, drops unit designators and street
+    type words, and keeps only the first civic number of a plex range, so that
+    "7261Z-7263Z Av. De Gaspé" and "7261 av. de Gaspe" both become "7261 de gaspe".
+    """
+    s = unicodedata.normalize("NFKD", a.lower())
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    s = s.replace("–", "-").replace("—", "-")
+    s = re.sub(r"\b(app|apt|unit|suite|bureau)\.?\s*[\w-]+", " ", s)
+    s = re.sub(r"[^a-z0-9\- ]", " ", s)
+    s = re.sub(r"\bst\b", "saint", s)
+    s = re.sub(r"\bste\b", "sainte", s)
+    m = re.match(r"\s*(\d+)[a-z]?(?:\s*-\s*\d+[a-z]?)*\s+(.*)", s)
+    if m:
+        s = f"{m.group(1)} {m.group(2)}"
+    s = re.sub(STREET_WORDS, " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def drop_cross_source_duplicates(li: pd.DataFrame) -> pd.DataFrame:
+    """Collapse rows that are the same property on different sites, keeping the best-ranked."""
+    keys = [norm_address(r.address) if str(r.address).strip() else "" for r in li.itertuples()]
+    li = li.assign(
+        _key=[f"{s}|{k}" if k else "" for s, k in zip(li.side, keys)],
+        _rank=[SOURCE_RANK.get(str(s).strip().lower(), 9) for s in li.source],
+    )
+    keyed, unkeyed = li[li._key != ""], li[li._key == ""]
+    kept = keyed.sort_values("_rank").drop_duplicates("_key")
+    for r in keyed[~keyed.index.isin(kept.index)].itertuples():
+        logger.info("dropped {} ({}) as a duplicate of a better-ranked source", r.address, r.source)
+    return pd.concat([kept, unkeyed]).drop(columns=["_key", "_rank"])
 
 
 def setup_logging(verbose: bool) -> None:
@@ -81,6 +125,10 @@ def main(
     li = li.drop_duplicates("url")
     if len(li) < before:
         logger.info("dropped {} duplicate listing(s) by URL", before - len(li))
+    before = len(li)
+    li = drop_cross_source_duplicates(li)
+    if len(li) < before:
+        logger.info("collapsed {} listing(s) found on more than one site", before - len(li))
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
     codes, shorts = [], []
     for r in li.itertuples():
