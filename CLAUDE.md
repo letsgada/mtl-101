@@ -148,8 +148,10 @@ and `--zone-soft` CSS variables). No Python runs at render time. Do not use rast
 `tile.openstreetmap.org` (its policy blocks third-party sites, HTTP 403) or CARTO (API key required since
 2025); both were verified failing in a headless browser on 2026-09-18. After editing the map code, render and
 screenshot the page with headless Chrome (see the skill's step 7): `quarto render` does not execute JavaScript.
-Listings quoted from Centris or other broker sites are a dated snapshot of at most a handful, each
-with its link; never scraped, never stored, never presented as a market statistic.
+Listings quoted from Centris, DuProprio or Realtor.ca are a dated snapshot of at most a handful,
+each with its link; never stored beyond what is quoted, never presented as a market statistic.
+Centris is read by web search; DuProprio and Realtor.ca are read in a browser through the
+`playwright` MCP server (see `school-report/references/browser-listings.md`).
 
 ## Design tokens
 

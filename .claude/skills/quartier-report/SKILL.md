@@ -74,16 +74,18 @@ once for the DA counts, IEMV coverage and tax-bill match rates to quote in the s
 
 ### 4. Layer 3: listings per school (`references/listings.md`)
 
-For each school, web-search 2 to 3 for-sale and 2 to 3 for-rent 3+ bedroom listings near its
-address, append them to `data/derived/area_<slug>_listings.csv` (columns in the reference), then:
+For each school, find 2 to 3 for-sale and 2 to 3 for-rent 3+ bedroom listings near its address
+across the three sources (Centris by web search, DuProprio and Realtor.ca in a browser), append
+them to `data/derived/area_<slug>_listings.csv` (columns in the reference), then:
 
 ```bash
 uv run scripts/listings_assign.py data/derived/area_<slug>_listings.csv data/derived/area_<slug>_schools.csv --out data/derived/area_<slug>_listings.md
 ```
 
-The script geocodes each address, attributes the listing to the nearest school, drops
-duplicates by URL, and names the schools that received none. Same no-scraping rules as the
-school report; each listing is opened at most once to confirm.
+The script geocodes each address, attributes the listing to the nearest school, drops duplicates
+by URL and then by civic address (so a property on both Centris and Realtor.ca, which share the
+MLS feed, appears once), and names the schools that received none. Same rules as the school
+report; each listing is opened at most once to confirm.
 
 ### 5. Draft through `quarto-writeup`
 

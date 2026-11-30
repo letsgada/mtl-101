@@ -23,9 +23,11 @@ the data pipeline and the house style for posts.
 - **Ask, do not assume**, in exactly these cases: the name matches several schools; the school
   is relocated or split across buildings (which address anchors the zone); a source the report
   needs is unreachable and web search gives nothing; the user's choice of comparators.
-- **No scraping.** Layer 3 quotes a few listings found by web search, each with its link and
-  the date seen. Never fetch listing pages in bulk, never store more than what is quoted, never
-  automate Centris. The brief records this decision (open question 7).
+- **A handful of listings, never a market statistic.** Layer 3 quotes a few listings, each with
+  its link and the date seen. Never store more than what is quoted, and never automate Centris —
+  it stays web-search-only. DuProprio and Realtor.ca are read in a browser because they refuse a
+  plain fetch; being able to page through every result does not make the handful quoted a sample.
+  The brief records this decision and its 2026-11-30 amendment (open question 7).
 - **A modelled catchment is never presented as the official zone.** No service centre publishes
   per-school boundaries for CSSDM, so `school_zone.py` returns either `official-probe` (CSSPI's
   own postal-code lookup) or `modelled-nearest` (an estimate). Read `source` from the GeoJSON and
@@ -134,10 +136,17 @@ quote the count, not the list.
 
 ### 5. Layer 3: listings snapshot (`references/listings.md`)
 
-Web-search current 3+ bedroom listings near the anchor address, for sale and for rent, on
-Centris first (DuProprio and Realtor.ca for coverage, and say which). Record 3 to 5 of each:
-price, bedrooms, property type, street or sector, link, date seen. Fewer is acceptable; say so.
-Everything is dated and framed as a snapshot that will expire, never as a market statistic.
+Find current 3+ bedroom listings near the anchor address, for sale and for rent, across three
+sources: **Centris** by web search as before, then **DuProprio** and **Realtor.ca** in a browser
+following `references/browser-listings.md`. Record 3 to 5 of each **in total across the three**,
+and say which sources were searched: price, bedrooms, property type, street or sector, link,
+date seen. Fewer is acceptable; say so. Everything is dated and framed as a snapshot that will
+expire, never as a market statistic.
+
+Realtor.ca republishes the same MLS listings as Centris, so expect most of its buy-side rows to
+collapse into a Centris twin; DuProprio is for-sale-by-owner and is the source that actually
+adds inventory. If the `playwright` MCP server is not connected, note it and run Centris alone
+rather than stopping.
 
 ### 6. Draft through `quarto-writeup`
 
@@ -184,6 +193,7 @@ Then offer, and wait for a yes: the `/commit-changes` commit of the post and of 
 - `references/layer1.md` — school-site research guide, vocabulary, relocation cues, community
   and parent links, CSV schema.
 - `references/listings.md` — the Layer 3 procedure and wording.
+- `references/browser-listings.md` — DuProprio and Realtor.ca URL shapes, filters and traps.
 - `references/interview.md` — pre-filled answers for the quarto-writeup interview.
 
 Scripts live in the repo's `scripts/` folder, not here: `school_info.py`, `imse.py`,

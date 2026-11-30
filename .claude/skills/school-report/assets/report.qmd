@@ -153,9 +153,11 @@ circle; the nearest métro or REM station and the line.>
 ## Listings expire
 
 These are the 3+ bedroom listings found on <date> within about a kilometre of <the anchor>,
-chosen for variety of type rather than as a sample; prices are asking prices, and the section
-is not refreshed when the post is republished. For a durable benchmark use the assessed values
-in @tbl-cost, which lag the market by about eighteen months.
+across <which of Centris, DuProprio and Realtor.ca were searched>, chosen for variety of type
+rather than as a sample; prices are asking prices, and the section is not refreshed when the
+post is republished. Centris and Realtor.ca carry the same MLS listings, so a property on both
+is shown once. For a durable benchmark use the assessed values in @tbl-cost, which lag the
+market by about eighteen months.
 :::
 
 # Sources and caveats
@@ -169,7 +171,8 @@ in @tbl-cost, which lag the market by about eighteen months.
   (Ville de Montréal, Données Québec, INSPQ, Statistics Canada 2021 Census); <n> dissemination
   areas by centroid; IEMV covers <x>% of residents; tax bills matched for <y>% of units. Census
   2021 is five years old; assessed values reflect the July 2024 market.
-- **Listings**: as seen on <sites> on <date>.
+- **Listings**: as seen on <sites> on <date>; <how many were collapsed as the same property on
+  two sites, and whether any source could not be reached>.
 - **Deciles**: among <N> in-scope schools, from `data/derived/zone_stats_all.parquet`.
 
 # Conclusion

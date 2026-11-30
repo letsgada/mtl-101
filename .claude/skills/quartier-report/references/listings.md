@@ -1,11 +1,16 @@
 # Layer 3 for a quartier: listings per school
 
-Same rules as `school-report/references/listings.md` (web search only, open a listing page at
-most once to confirm, quote price, bedrooms, type, street or sector, link and date seen, never
-scrape, never store beyond what is quoted, never present as a statistic). What differs: the
-search is done **per school**, the volume is **2 to 3 per side per school**, and every listing
-is **attributed to the school whose building is nearest** so it appears once even though
-neighbouring kilometres overlap.
+Same rules and the same three sources as `school-report/references/listings.md` (Centris by web
+search; DuProprio and Realtor.ca in a browser per `school-report/references/browser-listings.md`;
+open a listing page at most once to confirm, quote price, bedrooms, type, street or sector, link
+and date seen, never store beyond what is quoted, never present as a statistic). What differs:
+the search is done **per school**, the volume is **2 to 3 per side per school across all three
+sources**, and every listing is **attributed to the school whose building is nearest** so it
+appears once even though neighbouring kilometres overlap.
+
+A quartier run multiplies the browser work by the number of schools, so keep to Centris plus one
+browser source per school unless the user asks for all three; eight schools over two sides and
+three sources is close to fifty queries, each needing its own page load.
 
 ## The CSV the skill fills
 
@@ -24,7 +29,9 @@ rent,Apartment,3,"rue Drolet","7372 rue Drolet",2350,https://…,Centris,2026-10
   was searched for; the script then uses that school.
 - `url` is the listing page when it has one, otherwise the neighbourhood search page it was
   read on; duplicates by `url` are dropped, so prefer listing pages.
-- `source` is the site name (Centris, DuProprio, Realtor.ca).
+- `source` is the site name, spelled `Centris`, `DuProprio` or `Realtor.ca` exactly:
+  `listings_assign.py` ranks on those names when it collapses a property found on two sites
+  (Centris wins, then Realtor.ca, then DuProprio) and reports how many it dropped.
 
 ## Searching per school
 
