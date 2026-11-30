@@ -235,3 +235,6 @@ __marimo__/
 /.claude/skills/quarto-site-setup
 /.claude/skills/quarto-writeup
 /.claude/skills/surge-artifacts
+
+# Playwright MCP session artifacts (page snapshots, console logs) from the listings probe
+/.playwright-mcp/
