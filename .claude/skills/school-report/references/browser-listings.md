@@ -43,9 +43,14 @@ there is no bedroom filter in it, so filter the cards yourself.
 
 - **Never take the bedroom count from a search card.** A card badge read `2 2` for a condo whose
   listing page confirmed three bedrooms. Open the listing page for every listing quoted.
-- **Rental results leak other boroughs.** The rental borough URL returned Rosemont, Ahuntsic and
-  Ville-Marie cards alongside the right ones. Keep only cards whose own neighbourhood label is
-  the target borough.
+- **Both the sale and the rental borough pages leak other boroughs.** The Rosemont sale page
+  returned Mercier, Plateau and Villeray cards; the Villeray rental page returned Rosemont,
+  Ahuntsic and Ville-Marie. Filter on the **URL path**, not the card's neighbourhood label — the
+  path always carries the right borough, and a label-based filter silently drops good rows
+  (it found 3 where the path found 27 on the same page).
+- **Rental URLs encode the size**, Québec style: `/3-1-2-for-rent/` is a 3½ (one bedroom),
+  `/5-1-2-for-rent/` a 5½ (three bedrooms). Filter the list on `5-1-2` or larger before opening
+  anything; it is the bedroom filter the sale pages lack.
 - The listing page also carries the **municipal assessment**, the year of construction and
   room-by-room dimensions. The assessment is worth quoting beside the asking price: it is the
   same quantity `@tbl-cost` reports island-wide, for this one property. It is still an
@@ -84,6 +89,26 @@ nearest school anyway.
 - Some asking prices read `+ GST + QST`, which marks new construction and is not comparable with
   a resale price. Keep the suffix in the table.
 - Cards carry price, full civic address, bedrooms, bathrooms, square feet and the brokerage.
+- **For a plex, the card and the listing page disagree.** A duplex on avenue De Gaspé showed
+  `3 Bedrooms` in the result list and `Bedrooms 2` on its own page, because what matters for a
+  plex is the unit actually available, not the building. Prefer single dwellings for the tables
+  and say in the post that plexes were excluded, as the old Layer 3 did for the opposite reason.
+- On the listing page the summary strip puts each **number before its label**, so a naive
+  "label then next line" read returns the following field's value. Read the line *before*
+  `Bedrooms`. The labelled detail table below it is the reliable source for building type,
+  square footage and year built.
+
+## Check the distance before quoting anything
+
+Street names mislead: in the first run three candidates that read as local — on Marquette and
+Saint-André, streets that do run past the schools — geocoded 1.2 to 1.3 km out and had to be
+dropped. Geocode each shortlisted address with `scripts/geocode.py` and compute the distance to
+the nearer school before it reaches a table.
+
+Nominatim **ignores the civic number** when the query is just a street and a city: "7694 rue
+Saint-André, Montréal" returns a Plateau street centroid 1.3 km from the real address. Always
+qualify with the borough or the quartier — "7694 rue Saint-André, Villeray, Montréal" — and
+sanity-check that the returned borough is the one asked for.
 
 ## Recording what was found
 

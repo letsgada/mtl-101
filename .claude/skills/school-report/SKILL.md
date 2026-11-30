@@ -163,7 +163,11 @@ keep the front matter to the house style (no `format:` block, `author` comes fro
 python3 .claude/skills/quarto-writeup/scripts/check_post.py posts/<slug>.qmd   # <1>
 quarto render                                                                  # <2>
 ```
-1. `author` and `abstract` warnings are expected on this site (see CLAUDE.md, Writing posts); everything else must be fixed
+1. `author` and `abstract` warnings are expected on this site (see CLAUDE.md, Writing posts). So is
+   `URL not reachable (403)` for every **Realtor.ca** listing link: the checker fetches without a browser,
+   which is the same refusal that put those listings in a browser in the first place. Confirm each flagged
+   URL is one you opened during Layer 3, then ignore it; DuProprio and Centris links pass normally.
+   Everything else must be fixed
 2. only if the user said yes to rendering in the interview. `quarto render` does not run JavaScript, so check the map
    in a headless browser and look at the screenshot:
 

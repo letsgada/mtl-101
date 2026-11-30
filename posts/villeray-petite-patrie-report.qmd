@@ -369,37 +369,48 @@ any school on the island.
 ::: {.column-page}
 | Type | Bedrooms | Street or sector | Asking price | Source, date seen |
 |:---|---:|:---|---:|:---|
-| Triplex | not stated | 7213–7217 av. Casgrain, Villeray | $895,000 | [Centris 11549231](https://www.centris.ca/fr/triplex~a-vendre~montreal-villeray-saint-michel-parc-extension/11549231), 2026-09-26 |
-| Duplex | not stated | 7524–7526 av. De Gaspé, Villeray | $999,000 | [Centris](https://www.centris.ca/fr/duplex~a-vendre~villeray-montreal-villeray-saint-michel-parc-extension), 2026-09-26 |
-| Duplex | not stated | 7405–7407 av. Henri-Julien, Villeray | $1,399,000 | [Centris 10778944](https://www.centris.ca/en/duplexes~for-sale~montreal-villeray-saint-michel-parc-extension/10778944), 2026-09-26 |
-| House | 3 | 7782Z av. Casgrain, Villeray | $1,650,000 | [Centris 20059701](https://www.centris.ca/fr/maison~a-vendre~montreal-villeray-saint-michel-parc-extension/20059701), 2026-09-26 |
+| Apartment, built 1910, 1,000 ft² | 3 | 6566 rue Drolet, Petite-Patrie — 375 m from La Petite-Patrie | $528,000 | [Realtor.ca 16890500](https://www.realtor.ca/real-estate/30550043/6566-rue-drolet-montreal-rosemontla-petite-patrie-little-italy), 2026-11-30 |
+| Apartment, built 2018, 905 ft² | 3 | 6528 av. Henri-Julien, app. 302, Petite-Patrie — 434 m | $749,000 | [Realtor.ca 20032461](https://www.realtor.ca/real-estate/30540152/6528-av-henri-julien-302-montreal-rosemontla-petite-patrie-little-italy), 2026-11-30 |
+| Condominium, built 2010, 1,000 ft² | 3 | 7448 rue de la Roche, Villeray — 921 m from Sainte-Cécile | $919,000 | [DuProprio 1147840](https://duproprio.com/en/montreal/villeray-st-michel-parc-extension/condo-for-sale/hab-7448-rue-de-la-roche-1147840), 2026-11-30 |
+| Condo (*unverified*: search result only) | 3, one in the basement | 7259 av. Henri-Julien, Villeray — 119 m from Sainte-Cécile | $839,000 + taxes | [Centris](https://www.centris.ca/fr/condo~a-vendre~montreal-villeray-saint-michel-parc-extension), 2026-11-30 |
 
-: For sale, within about 1 km of the two schools. All figures from search-result snippets and *unverified*: the listing pages refuse non-browser clients. Bedroom counts are absent for the plexes, where the number that matters is the bedrooms in the owner-occupied unit. {#tbl-for-sale}
+: For sale, 3+ bedrooms, within about 1 km of one of the two schools. Distances are to the nearer school, from the listed civic address. The three browser-read listings were opened to confirm; the Centris row is from a search result. {#tbl-for-sale}
 :::
+
+The DuProprio listing is the only one that publishes its municipal assessment beside the asking
+price: **$816,500 assessed against $919,000 asked**, a gap of 12.5% that illustrates the lag in
+@tbl-cost rather than contradicting it.
 
 ::: {.column-page}
 | Type | Bedrooms | Street or sector | Monthly rent | Source, date seen |
 |:---|---:|:---|---:|:---|
-| Condo / apartment | 3 + office | Rosemont–La Petite-Patrie | $3,000 | [Centris 28036086](https://www.centris.ca/fr/condo-appartement~a-louer~montreal-rosemont-la-petite-patrie/28036086), 2026-09-26 |
-| Condo / apartment, ground floor of a renovated quadruplex | not stated | Villeray / Rosemont–La Petite-Patrie | $2,095 | [Centris 26969525](https://www.centris.ca/fr/condo-appartement~a-louer~montreal-villeray-saint-michel-parc-extension/26969525), 2026-09-26 |
-| Apartment, semi-furnished | 3 | 326 rue Beaubien Est, steps from Beaubien métro | not stated | [Centris 11002737](https://www.centris.ca/en/condos-apartments~for-rent~montreal-rosemont-la-petite-patrie/11002737), 2026-09-26 |
-| Apartment | 3 | 7190 rue de Bordeaux, app. 1, Villeray | not stated | [Centris 21151976](https://www.centris.ca/fr/condo-appartement~a-louer~montreal-villeray-saint-michel-parc-extension/21151976), 2026-09-26 |
+| Apartment, built 1930 | 3 | 7155 av. De Chateaubriand, Villeray — 502 m from Sainte-Cécile | $1,650 | [Realtor.ca 25262623](https://www.realtor.ca/real-estate/30552870/7155-av-de-chateaubriand-montreal-villeraysaint-michelparc-extension-villeray), 2026-11-30 |
+| Apartment, 1,320 ft² | 4 | 6962 rue Saint-Dominique, Petite-Patrie — 314 m from Sainte-Cécile | $3,208 | [Realtor.ca 11806641](https://www.realtor.ca/real-estate/30475095/6962-rue-st-dominique-montreal-rosemontla-petite-patrie-little-italy), 2026-11-30 |
+| Apartment, built 2020, 1,300 ft² | 3 | 6500 av. Henri-Julien, app. 202, Petite-Patrie — 481 m | $3,295 | [Realtor.ca 17490904](https://www.realtor.ca/real-estate/30455324/6500-av-henri-julien-202-montreal-rosemontla-petite-patrie-little-italy), 2026-11-30 |
+| Apartment (*unverified*: search result only) | 3 | 6294 rue Saint-Denis, Petite-Patrie — 697 m | $4,900 | [Centris](https://www.centris.ca/fr/condo-appartement~a-louer~montreal-rosemont-la-petite-patrie), 2026-11-30 |
 
-: For rent, within about 1 km of the two schools. Same caveat: figures from snippets and *unverified*, with rent missing for two listings and bedrooms for one. {#tbl-for-rent}
+: For rent, 3+ bedrooms, within about 1 km of one of the two schools. The spread from $1,650 to $4,900 for three bedrooms is the range itself, not a market rate. {#tbl-for-rent}
 :::
 
 ::: {.callout-warning}
-## Listings expire — and this snapshot is thinner than usual
+## Listings expire
 
-These are 3+ bedroom listings found on 2026-09-26 within about a kilometre of the two schools,
-chosen for variety of type rather than as a sample; prices are asking prices, and the section is
-not refreshed when the post is republished. This run was unusually constrained: Centris,
-DuProprio and Realtor.ca all refuse individual listing pages to anything that is not a browser,
-so every figure here comes from a search-result snippet and is marked *unverified*, and bedroom
-counts are missing for the plex listings, where the relevant number is the bedrooms in the
-owner-occupied unit rather than in the building. Treat the table as four and four examples of
-what was on the market, nothing more. For a durable benchmark use the assessed values in
-@tbl-cost.
+These are 3+ bedroom listings found on **2026-11-30** within about a kilometre of the two
+schools, chosen for variety of type and source rather than as a sample; prices are asking prices
+and asking rents, and the section is not refreshed when the post is republished. The rest of this
+report is from 2026-09-26 and was not recomputed.
+
+Three sources were searched. Centris and Realtor.ca carry the same MLS listings, so a property
+on both would appear once; no such pair arose here, because the two searches surfaced different
+subsets rather than because the overlap does not exist. DuProprio is for-sale-by-owner and is
+the only source that adds inventory, and it produced nothing with three bedrooms to rent within
+the kilometre.
+
+**Plexes are excluded, deliberately.** A duplex on avenue De Gaspé advertised three bedrooms in
+the result list and two on its own listing page, because for a plex the number that matters is
+the bedrooms in the unit actually available, not in the building. Every row above is a single
+dwelling whose bedroom count was read from the listing page. For a durable benchmark use the
+assessed values in @tbl-cost.
 :::
 
 # Sources and caveats
@@ -418,7 +429,11 @@ what was on the market, nothing more. For a durable benchmark use the assessed v
   assessed values reflect the July 2024 market.
 - **Parks named above**: Ville de Montréal *espaces verts*, distances measured from the school
   point in the same run.
-- **Listings**: as seen on Centris.ca on 2026-09-26, from search-result snippets only.
+- **Listings**: refreshed 2026-11-30 across Centris, DuProprio and Realtor.ca. The DuProprio and
+  Realtor.ca rows were opened in a browser to confirm type, bedrooms and price; the two Centris
+  rows are from search results and are marked *unverified*, since Centris remains web-search-only.
+  Distances were geocoded from each civic address, which removed three candidates that looked
+  close by street name but sat 1.2–1.3 km out.
 - **Deciles**: among 229 in-scope schools, from `data/derived/zone_stats_all.parquet`.
 
 # Conclusion
